@@ -1,1626 +1,678 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d19">
-<title>OBDS 2.0 | Binary Vault</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBDS 50.3 PLUS</title>
 <style>
-:root {
-  --bg:#080d19;
-  --panel:#111a2b;
-  --panel2:#17243a;
-  --border:#263752;
-  --blue:#438dff;
-  --green:#29d6a0;
-  --red:#ff647c;
-  --text:#edf3ff;
-  --muted:#8fa1bb;
-}
-
+:root{--bg:#090e1a;--panel:#111a2b;--panel2:#172238;--line:#263653;--text:#edf3ff;--muted:#91a3bf;--blue:#5795ff;--green:#39d6a0;--red:#ff657a}
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:"Segoe UI",Arial,sans-serif;
-}
-
-button,input,textarea{font:inherit}
-
-header{
-  height:76px;
-  padding:0 5%;
-  background:#0d1525;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-
-.brand-icon{
-  background:#18345d;
-  color:#69a8ff;
-  padding:10px;
-  border-radius:10px;
-}
-
-.brand span{color:var(--blue)}
-
-.pill{
-  padding:8px 13px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:700;
-  background:#17382f;
-  color:var(--green);
-  border:1px solid #235f4d;
-}
-
-.container{
-  max-width:1350px;
-  padding:28px 22px;
-  margin:auto;
-}
-
-.top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-h1{font-size:30px;margin:0 0 6px}
-h2{font-size:17px;margin:0 0 18px}
-p{color:var(--muted)}
-
-.muted{color:var(--muted);font-size:13px}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-  margin:25px 0;
-}
-
-.card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:20px;
-  min-width:0;
-}
-
-.stat-label{
-  color:var(--muted);
-  font-size:12px;
-  letter-spacing:.6px;
-}
-
-.stat-number{
-  font-size:27px;
-  font-weight:750;
-  margin-top:10px;
-  overflow-wrap:anywhere;
-}
-
-.layout{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
-
-label{
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  margin:14px 0 7px;
-}
-
-input,textarea{
-  width:100%;
-  background:#091321;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:12px;
-  outline:none;
-}
-
-input:focus,textarea:focus{
-  border-color:var(--blue);
-}
-
-textarea{
-  min-height:120px;
-  resize:vertical;
-}
-
-button{
-  border:0;
-  padding:11px 15px;
-  border-radius:8px;
-  font-weight:650;
-  font-size:12px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-button:hover{filter:brightness(1.15)}
-button:disabled{opacity:.5;cursor:not-allowed}
-
-.primary{background:var(--blue);color:white}
-.green{background:#137c5b;color:white}
-.secondary{background:var(--panel2);color:white;border:1px solid var(--border)}
-.danger{background:#54212e;color:#ff9baa}
-
-.full{width:100%;margin-top:13px}
-
-.row{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:13px;
-}
-
-.security{
-  padding:13px;
-  background:#0c1727;
-  border:1px solid var(--border);
-  border-radius:9px;
-  margin-bottom:10px;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:12px;
-}
-
-.notice{
-  padding:12px;
-  background:#142642;
-  color:#b9d4ff;
-  border-radius:8px;
-  font-size:12px;
-  line-height:1.6;
-  margin-top:15px;
-}
-
-#message{
-  display:none;
-  padding:13px;
-  border-radius:8px;
-  margin-top:18px;
-  font-size:13px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-
-.search{
-  margin-bottom:14px;
-}
-
-.record{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  background:#0b1626;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:13px;
-  margin-top:9px;
-}
-
-.record-info{min-width:0}
-.record-name{
-  font-size:13px;
-  font-weight:650;
-  overflow-wrap:anywhere;
-}
-
-.record-meta{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:5px;
-}
-
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-  flex-shrink:0;
-}
-
-.actions button{padding:8px 10px}
-
-.empty{
-  text-align:center;
-  padding:35px 10px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.binary{
-  background:#050a12;
-  border:1px solid var(--border);
-  border-radius:9px;
-  color:#52dba7;
-  padding:15px;
-  min-height:130px;
-  max-height:300px;
-  overflow:auto;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  font:12px/1.8 Consolas,monospace;
-}
-
-.progress{
-  height:5px;
-  background:#24344c;
-  border-radius:5px;
-  overflow:hidden;
-  margin-top:12px;
-}
-
-.progress div{
-  height:100%;
-  width:0%;
-  background:var(--green);
-  transition:width .2s;
-}
-
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Segoe UI,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#1b2a43;color:var(--text);padding:10px 14px;border-radius:9px}
+button:hover{border-color:var(--blue);background:#223858}
+button.primary{background:var(--blue);color:#061329;border:0;font-weight:700}
+button.danger{color:#ff9aa8;border-color:#693344}
+input,textarea,select{width:100%;padding:11px;background:#0b1424;border:1px solid var(--line);border-radius:8px;color:var(--text);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{min-height:180px;resize:vertical}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+small,.muted{color:var(--muted)}
+header{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0d1524;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:800;letter-spacing:1px}.logo span{color:var(--blue)}
+#app{display:none}
+.shell{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 65px)}
+aside{background:#0d1524;border-right:1px solid var(--line);padding:18px 12px}
+.nav{display:flex;flex-direction:column;gap:7px}
+.nav button{text-align:left;background:transparent;border-color:transparent;color:#b8c7df}
+.nav button.active{background:#1a2d4b;border-color:#31527e;color:white}
+main{padding:26px;max-width:1400px;width:100%;margin:auto}
+h1{font-size:25px;margin:0 0 5px}h2{font-size:17px;margin:0 0 14px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.stat{font-size:26px;font-weight:800;margin-top:5px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.auth-wrap{max-width:440px;margin:8vh auto;padding:20px}
+.auth-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:25px}
+.auth-card h1{margin-bottom:4px}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{flex:1}
 .hidden{display:none!important}
-
-footer{
-  padding:30px;
-  text-align:center;
-  font-size:11px;
-  color:var(--muted);
-}
-
-@media(max-width:900px){
-  .layout{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:500px){
-  .stats{grid-template-columns:1fr 1fr}
-  .stat-number{font-size:21px}
-  header{padding:0 15px}
-  .container{padding:20px 13px}
-  .record{align-items:flex-start;flex-direction:column}
-}
+.status{padding:10px 13px;border-radius:9px;background:#14243a;color:#bcd5ff;margin:12px 0;white-space:pre-wrap}
+.status.error{background:#351b27;color:#ffb2bd}
+.status.ok{background:#123328;color:#9af0ce}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:10px}
+.item-info{min-width:0;flex:1}.item-info strong{display:block;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#1d3150;color:#a9caff;font-size:11px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modalbox{width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}
+#toast{position:fixed;bottom:18px;right:18px;background:#1d3150;border:1px solid #42669c;padding:12px 18px;border-radius:10px;display:none;z-index:20;max-width:90vw}
+.progress{height:7px;background:#263653;border-radius:10px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;width:0;background:var(--green)}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:25px}
+@media(max-width:760px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:9px}.nav{flex-direction:row;overflow:auto}.nav button{white-space:nowrap;padding:8px}main{padding:16px}header{padding:0 13px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="brand">
-    <span class="brand-icon">◈</span>
-    OB<span>DS</span>
-    <small style="font-size:10px;color:#8fa1bb">2.0</small>
-  </div>
-  <div class="pill" id="connection">● INITIALIZING</div>
+ <div class="logo">OBDS <span>50.3 PLUS</span></div>
+ <div class="row" style="flex:0;min-width:0">
+  <span id="accountLabel" class="muted"></span>
+  <button id="logoutBtn" class="hidden">Sign out</button>
+ </div>
 </header>
 
-<main class="container">
-
-  <div class="top">
-    <div>
-      <h1>Binary Storage Dashboard</h1>
-      <div class="muted">Your personal encrypted storage environment.</div>
-    </div>
-    <div class="muted" id="vaultLabel">No vault loaded</div>
+<section id="authScreen" class="auth-wrap">
+ <div class="auth-card">
+  <h1>Welcome to OBDS</h1>
+  <div class="muted">Own Binary Data Storage System · 50.3 PLUS</div>
+  <div id="authMessage" class="status">Connect to your OBDS account.</div>
+  <div class="tabs">
+   <button id="loginTab" class="primary">Sign in</button>
+   <button id="registerTab">Create account</button>
   </div>
-
-  <div id="message"></div>
-
-  <div class="stats">
-    <div class="card">
-      <div class="stat-label">TOTAL RECORDS</div>
-      <div class="stat-number" id="count">0</div>
-    </div>
-
-    <div class="card">
-      <div class="stat-label">ORIGINAL DATA</div>
-      <div class="stat-number" id="size">0 B</div>
-    </div>
-
-    <div class="card">
-      <div class="stat-label">VAULT STATUS</div>
-      <div class="stat-number" id="status" style="color:var(--red)">LOCKED</div>
-    </div>
-
-    <div class="card">
-      <div class="stat-label">FORMAT VERSION</div>
-      <div class="stat-number">2.0</div>
-    </div>
+  <div id="emailForm">
+   <label>Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+   <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password">
+   <button id="emailAction" class="primary" style="width:100%;margin-top:16px">Sign in</button>
+   <button id="resetPassword" style="width:100%;margin-top:8px">Forgot password?</button>
   </div>
+  <hr>
+  <button id="googleBtn" style="width:100%">Continue with Google</button>
+  <p class="muted" style="font-size:11px;margin-top:18px">Your Firebase account is used for sign-in and cloud metadata. Vault contents are encrypted and stored locally in this browser.</p>
+ </div>
+</section>
 
-  <div class="layout">
+<section id="app" >
+ <div class="shell">
+  <aside>
+   <div class="nav">
+    <button class="active" data-page="dashboard">▦ Dashboard</button>
+    <button data-page="records">▤ Records</button>
+    <button data-page="add">＋ Add record</button>
+    <button data-page="folders">▣ Folders</button>
+    <button data-page="trash">♲ Recycle bin</button>
+    <button data-page="settings">⚙ Settings</button>
+   </div>
+   <hr>
+   <div class="muted" style="font-size:11px">CURRENT VAULT</div>
+   <strong id="vaultSideName">No vault open</strong>
+   <div style="margin-top:12px"><button id="lockBtn" class="hidden" style="width:100%">Lock vault</button></div>
+  </aside>
+  <main>
+   <section id="vaultGate">
+    <div class="topline"><div><h1>Your vaults</h1><div class="muted">Create or open an encrypted local vault.</div></div></div>
+    <div class="card">
+     <h2>Create a new vault</h2>
+     <label>Vault name</label><input id="newVaultName" placeholder="My Personal Vault" maxlength="60">
+     <label>Vault password</label><input id="newVaultPassword" type="password" placeholder="Create a strong vault password">
+     <button id="createVaultBtn" class="primary" style="margin-top:14px">Create encrypted vault</button>
+    </div>
+    <div class="card" style="margin-top:16px">
+     <h2>Available vaults</h2><div id="vaultList" class="list"></div>
+    </div>
+   </section>
 
-    <section>
+   <section id="workspace" class="hidden">
+    <div class="topline">
+     <div><h1 id="pageTitle">Dashboard</h1><div class="muted" id="pageSubtitle">Your private data workspace.</div></div>
+     <div class="actions"><button id="exportBtn">Export backup</button><button id="importBtn">Import backup</button><input id="backupFile" type="file" accept=".obds" class="hidden"></div>
+    </div>
 
-      <div class="card">
-        <h2>01 / Security Center</h2>
-
-        <div class="security">
-          <span>Encryption</span>
-          <strong>AES-256-GCM</strong>
-        </div>
-
-        <div class="security">
-          <span>Password derivation</span>
-          <strong>PBKDF2 / SHA-256</strong>
-        </div>
-
-        <div class="security">
-          <span>Binary format</span>
-          <strong>OBDS v2</strong>
-        </div>
-
-        <label>Master Password</label>
-        <input type="password" id="password"
-          placeholder="Minimum 12 characters"
-          autocomplete="new-password">
-
-        <div class="row">
-          <button class="primary" id="createBtn" onclick="createVault()">
-            Create Vault
-          </button>
-
-          <button class="secondary" id="openBtn" onclick="openPicker()">
-            Open Vault
-          </button>
-        </div>
-
-        <input type="file" id="vaultFile"
-          accept=".obds,application/octet-stream"
-          hidden>
-
-        <div class="notice">
-          Your password stays in application memory while the vault is
-          unlocked. It is not written into the OBDS file.
-          If you lose your password, there is no password recovery.
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h2>02 / Data Insertion</h2>
-
-        <label>Record Name</label>
-        <input id="recordName" placeholder="Example: Personal Notes">
-
-        <label>Text Information</label>
-        <textarea id="textData"
-          placeholder="Enter your information..."></textarea>
-
-        <button class="primary full" id="textBtn" onclick="addText()">
-          + Store Text Record
-        </button>
-
-        <label>Import Files</label>
-        <input type="file" id="files" multiple>
-
-        <button class="green full" id="fileBtn" onclick="addFiles()">
-          + Import Files
-        </button>
-
-        <div class="muted" style="margin-top:10px">
-          Prototype limit: 50 MB per file and 100 MB per vault.
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h2>03 / Vault Operations</h2>
-
-        <button class="primary full" id="exportBtn" onclick="exportVault()">
-          Encrypt & Export .OBDS
-        </button>
-
-        <button class="secondary full" id="lockBtn" onclick="lockVault()">
-          Lock Vault
-        </button>
-
-        <button class="secondary full" onclick="showBinary()">
-          Inspect Encrypted Binary
-        </button>
-
-        <div class="progress"><div id="progressBar"></div></div>
-        <div class="muted" id="progressText" style="margin-top:7px">
-          Ready
-        </div>
-      </div>
-
+    <section id="page-dashboard" class="page">
+     <div class="grid">
+      <div class="card"><div class="muted">Total records</div><div class="stat" id="statRecords">0</div></div>
+      <div class="card"><div class="muted">Text records</div><div class="stat" id="statText">0</div></div>
+      <div class="card"><div class="muted">Files</div><div class="stat" id="statFiles">0</div></div>
+      <div class="card"><div class="muted">Local data size</div><div class="stat" id="statSize">0 B</div></div>
+     </div>
+     <div class="card">
+      <h2>Storage status</h2><div id="storageStatus" class="muted">Checking browser storage…</div>
+      <div class="progress"><div id="storageBar"></div></div>
+      <p class="muted">The 20 GB limit is an application setting, not a promise that your browser or device can provide 20 GB.</p>
+     </div>
+     <div class="card" style="margin-top:15px">
+      <h2>Security overview</h2>
+      <p>Encryption: <span class="pill">AES-256-GCM</span> Key derivation: <span class="pill">PBKDF2-SHA-256</span></p>
+      <p class="muted">Your vault password is not sent to Firebase. Your encryption key stays in memory while the vault is open.</p>
+     </div>
     </section>
 
-    <section>
-
-      <div class="card">
-        <h2>04 / Binary File Explorer</h2>
-
-        <input class="search" id="search"
-          placeholder="Search your records..."
-          oninput="renderRecords()">
-
-        <div id="records">
-          <div class="empty">Create or open a vault to begin.</div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h2>05 / Binary Inspector</h2>
-
-        <div class="security">
-          <span>Representation</span>
-          <strong>Base 2 / Binary</strong>
-        </div>
-
-        <div class="binary" id="binary">
-          OBDS BINARY INSPECTOR
-
-Waiting for encrypted data...
-        </div>
-
-        <div class="row">
-          <button class="secondary" onclick="copyBinary()">
-            Copy Binary
-          </button>
-        </div>
-
-        <div class="notice">
-          The inspector displays the actual encrypted vault bytes,
-          including the custom OBDS header. It does not expose
-          plaintext record contents.
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h2>06 / System Information</h2>
-
-        <div class="security">
-          <span>Cryptographic engine</span>
-          <strong id="cryptoStatus">Checking...</strong>
-        </div>
-
-        <div class="security">
-          <span>Storage engine</span>
-          <strong>Custom binary container</strong>
-        </div>
-
-        <div class="security">
-          <span>Data encoding</span>
-          <strong>UTF-8 + Raw bytes</strong>
-        </div>
-
-        <div class="security">
-          <span>Integrity protection</span>
-          <strong>GCM Authentication Tag</strong>
-        </div>
-      </div>
-
+    <section id="page-records" class="page hidden">
+     <div class="row"><input id="searchBox" placeholder="Search records…"><select id="recordFilter"><option value="all">All records</option><option value="text">Text only</option><option value="file">Files only</option><option value="fav">Favourites</option></select></div>
+     <div id="recordList" class="list"></div>
     </section>
-  </div>
-</main>
 
-<footer>
-  OBDS 2.0 · OWN BINARY DATA STORAGE<br>
-  Independent experimental storage format
-</footer>
+    <section id="page-add" class="page hidden">
+     <div class="card">
+      <h2>Add a text record</h2>
+      <label>Title</label><input id="textTitle" maxlength="120" placeholder="Record title">
+      <label>Folder</label><input id="textFolder" maxlength="60" placeholder="General">
+      <label>Content</label><textarea id="textContent" placeholder="Write your private text here…"></textarea>
+      <button id="saveTextBtn" class="primary" style="margin-top:12px">Encrypt and save text</button>
+     </div>
+     <div class="card" style="margin-top:15px">
+      <h2>Add a file</h2>
+      <label>Choose a file</label><input id="fileInput" type="file">
+      <label>Folder</label><input id="fileFolder" maxlength="60" placeholder="General">
+      <div class="muted" style="margin-top:10px">Files are encrypted in 2 MB chunks before being saved locally. Actual storage capacity depends on your browser and device.</div>
+      <button id="saveFileBtn" class="primary" style="margin-top:12px">Encrypt and save file</button>
+      <div id="fileProgress" class="muted"></div>
+     </div>
+    </section>
 
-<script>
+    <section id="page-folders" class="page hidden">
+     <div class="card"><h2>Folders</h2><p class="muted">Folders are labels used to organize your records.</p><div id="folderList" class="list"></div></div>
+    </section>
 
-// ================================================
-// OBDS 2.0 - CORE ENGINE
-// ================================================
+    <section id="page-trash" class="page hidden">
+     <div class="card"><h2>Recycle bin</h2><div id="trashList" class="list"></div></div>
+    </section>
 
-"use strict";
+    <section id="page-settings" class="page hidden">
+     <div class="card">
+      <h2>Vault settings</h2>
+      <p>Vault: <strong id="settingsVaultName"></strong></p>
+      <p>Account: <span id="settingsEmail"></span></p>
+      <p>Per-vault logical limit: <strong>20 GB</strong></p>
+      <p>Per-file logical limit: <strong>20 GB</strong></p>
+      <p class="muted">These are application-level limits. The browser may have a smaller quota. Files are not uploaded to Firebase Storage.</p>
+      <button id="refreshStorageBtn">Refresh storage estimate</button>
+     </div>
+     <div class="card" style="margin-top:15px">
+      <h2>Cloud metadata</h2>
+      <p class="muted">Vault and record details are synced to Cloud Firestore. Encrypted file and text contents remain in this browser's IndexedDB.</p>
+      <span class="pill">Firebase Spark-compatible design</span>
+     </div>
+    </section>
+   </section>
+  </main>
+ </div>
+</section>
 
-const CONFIG = {
-  VERSION: 2,
-  KDF_ID: 1,
-  ITERATIONS: 600000,
-  SALT_SIZE: 16,
-  IV_SIZE: 12,
-  HEADER_SIZE: 42,
-  MAX_FILE: 50 * 1024 * 1024,
-  MAX_VAULT: 100 * 1024 * 1024,
-  MAX_RECORDS: 10000,
-  MAX_NAME: 1024,
-  MAX_MIME: 512,
-  MAX_DATE: 64
+<div id="modal" class="modal hidden">
+ <div class="modalbox">
+  <div class="topline"><h2 id="modalTitle">Record</h2><button id="closeModal">Close</button></div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+<div id="toast"></div>
+<footer>OBDS 50.3 PLUS · Local encrypted content · Firebase account and metadata</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,
+ sendPasswordResetEmail,signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+ getFirestore,collection,doc,setDoc,getDocs,deleteDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* -------------------------------------------------------
+   FIREBASE CONFIGURATION
+   Paste your complete appId from Firebase Console below.
+   Analytics is not used, so measurementId is not required.
+-------------------------------------------------------- */
+const firebaseConfig = {
+ apiKey: "AIzaSyAUYymswcwnlOKe6uu3F_4SrdJizABRCAw",
+ authDomain: "obds-b0e84.firebaseapp.com",
+ projectId: "obds-b0e84",
+ messagingSenderId: "58750656337",
+ appId: "obds-b0e84"
 };
 
-const encoder = new TextEncoder();
-const decoder = new TextDecoder("utf-8", {fatal:true});
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
 
-const MAGIC = encoder.encode("OBDS");
-const DATA_MAGIC = encoder.encode("DATA");
-
+const $ = id => document.getElementById(id);
+const MAX_FILE = 20 * 1024 * 1024 * 1024;
+const MAX_VAULT = 20 * 1024 * 1024 * 1024;
+const CHUNK_SIZE = 2 * 1024 * 1024;
+let user = null, currentVault = null, cryptoKey = null;
+let authMode = "login", currentPage = "dashboard";
 let records = [];
-let masterPassword = null;
-let unlocked = false;
-let vaultName = "MyVault";
-let lastExport = null;
-let busy = false;
+let dbLocal;
 
-// ================================================
-// UTILITIES
-// ================================================
-
-function byId(id) {
-  return document.getElementById(id);
+/* ---------- UI helpers ---------- */
+function toast(message){
+ const el=$("toast");el.textContent=message;el.style.display="block";
+ setTimeout(()=>el.style.display="none",3500);
+}
+function message(el,text,error=false){
+ el.textContent=text;el.className="status"+(error?" error":"");
+}
+function bytes(n){
+ if(!n)return "0 B";
+ const u=["B","KB","MB","GB","TB"],i=Math.min(Math.floor(Math.log(n)/Math.log(1024)),4);
+ return (n/Math.pow(1024,i)).toFixed(i?2:0)+" "+u[i];
+}
+function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function randomId(){return crypto.randomUUID();}
+function showAuth(){ $("authScreen").style.display="block";$("app").style.display="none";$("logoutBtn").classList.add("hidden");}
+function showApp(){
+ $("authScreen").style.display="none";$("app").style.display="block";$("logoutBtn").classList.remove("hidden");
+ $("accountLabel").textContent=user?.email||user?.displayName||"Signed in";
+}
+function setAuthMode(mode){
+ authMode=mode;
+ $("loginTab").classList.toggle("primary",mode==="login");
+ $("registerTab").classList.toggle("primary",mode==="register");
+ $("emailAction").textContent=mode==="login"?"Sign in":"Create account";
+ $("password").autocomplete=mode==="login"?"current-password":"new-password";
+}
+function setPage(page){
+ currentPage=page;
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ $("page-"+page).classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={dashboard:"Dashboard",records:"Records",add:"Add record",folders:"Folders",trash:"Recycle bin",settings:"Settings"};
+ $("pageTitle").textContent=titles[page];
+ $("pageSubtitle").textContent=page==="records"?"Browse and manage encrypted records.":"Your private data workspace.";
+ render();
 }
 
-function randomBytes(length) {
-  return crypto.getRandomValues(new Uint8Array(length));
+/* ---------- IndexedDB ---------- */
+function openLocalDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open("OBDS_503_LOCAL",1);
+  req.onupgradeneeded=()=>{
+   const d=req.result;
+   if(!d.objectStoreNames.contains("vaults"))d.createObjectStore("vaults",{keyPath:"id"});
+   if(!d.objectStoreNames.contains("records"))d.createObjectStore("records",{keyPath:"id"});
+   if(!d.objectStoreNames.contains("chunks"))d.createObjectStore("chunks",{keyPath:"id"});
+  };
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+function idb(store,mode,action){
+ return new Promise((resolve,reject)=>{
+  const tx=dbLocal.transaction(store,mode),s=tx.objectStore(store);
+  let req;
+  try{req=action(s)}catch(e){reject(e);return}
+  if(req){req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)}
+  else{tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)}
+ });
+}
+async function all(store){return idb(store,"readonly",s=>s.getAll())}
+async function put(store,value){return idb(store,"readwrite",s=>s.put(value))}
+async function remove(store,key){return idb(store,"readwrite",s=>s.delete(key))}
+async function loadLocalVaults(){return (await all("vaults")).filter(v=>v.owner===user.uid)}
+async function loadRecords(){
+ records=(await all("records")).filter(r=>r.vaultId===currentVault.id);
 }
 
-function concatBytes(...arrays) {
-  const length = arrays.reduce((n,a) => n+a.length,0);
-  const result = new Uint8Array(length);
-  let offset = 0;
-
-  for(const array of arrays) {
-    result.set(array,offset);
-    offset += array.length;
-  }
-
-  return result;
+/* ---------- Encryption ---------- */
+const enc=new TextEncoder(),dec=new TextDecoder();
+async function deriveKey(password,salt){
+ const material=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey(
+  {name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},
+  material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]
+ );
+}
+async function encryptChunk(data){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},cryptoKey,data);
+ return {iv:Array.from(iv),cipher};
+}
+async function decryptChunk(chunk){
+ return crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(chunk.iv)},cryptoKey,chunk.cipher);
+}
+async function verifyPassword(vault,key){
+ const old=cryptoKey;cryptoKey=key;
+ try{
+  const plain=await decryptChunk(vault.check);
+  return dec.decode(plain)==="OBDS-VAULT-OK";
+ }catch{return false}
+ finally{cryptoKey=old}
 }
 
-function safeName(name) {
-  return name.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_")
-             .replace(/^\.+$/,"record")
-             .slice(0,200) || "record";
+/* ---------- Firestore metadata ---------- */
+function vaultCollection(){return collection(db,"users",user.uid,"vaults")}
+function recordCollection(vaultId){return collection(db,"users",user.uid,"vaults",vaultId,"records")}
+async function syncVaultMeta(vault){
+ await setDoc(doc(db,"users",user.uid,"vaults",vault.id),{
+  name:vault.name,createdAt:vault.createdAt,updatedAt:Date.now(),
+  format:"OBDS-50.3",storageMode:"local-encrypted"
+ },{merge:true});
+}
+async function syncRecordMeta(r){
+ await setDoc(doc(db,"users",user.uid,"vaults",currentVault.id,"records",r.id),{
+  title:r.title,type:r.type,folder:r.folder||"General",
+  size:r.size||0,favourite:!!r.favourite,deleted:!!r.deleted,
+  createdAt:r.createdAt,updatedAt:Date.now()
+ },{merge:true});
+}
+async function removeRecordMeta(id){
+ await deleteDoc(doc(db,"users",user.uid,"vaults",currentVault.id,"records",id));
 }
 
-function sizeFormat(n) {
-  if(n < 1024) return n + " B";
-  if(n < 1048576) return (n/1024).toFixed(2)+" KB";
-  if(n < 1073741824) return (n/1048576).toFixed(2)+" MB";
-  return (n/1073741824).toFixed(2)+" GB";
-}
-
-function message(text,type="info") {
-  const box = byId("message");
-  box.textContent = text;
-  box.style.display = "block";
-
-  box.style.background =
-    type==="error" ? "#461d2b" :
-    type==="success" ? "#103c30" : "#142642";
-
-  box.style.color =
-    type==="error" ? "#ff9baa" :
-    type==="success" ? "#73eabc" : "#b9d4ff";
-}
-
-function progress(value,text) {
-  byId("progressBar").style.width = value+"%";
-  byId("progressText").textContent = text;
-}
-
-function checkCrypto() {
-  if(!globalThis.crypto?.subtle) {
-    throw new Error(
-      "Web Crypto unavailable. Run this application using localhost or HTTPS."
-    );
-  }
-}
-
-function checkUnlocked() {
-  if(!unlocked || !masterPassword) {
-    throw new Error("Please create or unlock a vault first.");
-  }
-}
-
-function getPassword() {
-  const p = byId("password").value;
-
-  if(p.length < 12 || p.length > 1024) {
-    throw new Error("Password must contain 12 to 1024 characters.");
-  }
-
-  if(p.trim() !== p) {
-    throw new Error("Password cannot begin or end with spaces.");
-  }
-
-  return p;
-}
-
-function setBusy(value) {
-  busy = value;
-
-  [
-    "createBtn","openBtn","textBtn","fileBtn",
-    "exportBtn","lockBtn"
-  ].forEach(id => {
-    byId(id).disabled = value;
-  });
-}
-
-// ================================================
-// KEY DERIVATION
-// ================================================
-
-async function deriveKey(password,salt,iterations) {
-
-  const source = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveKey"]
-  );
-
-  return crypto.subtle.deriveKey(
-    {
-      name:"PBKDF2",
-      salt:salt,
-      iterations:iterations,
-      hash:"SHA-256"
-    },
-    source,
-    {
-      name:"AES-GCM",
-      length:256
-    },
-    false,
-    ["encrypt","decrypt"]
-  );
-}
-
-// ================================================
-// CUSTOM BINARY WRITER
-// ================================================
-
-class BinaryWriter {
-
-  constructor() {
-    this.parts = [];
-    this.length = 0;
-  }
-
-  add(bytes) {
-    this.parts.push(bytes);
-    this.length += bytes.length;
-  }
-
-  u16(value) {
-    const b = new Uint8Array(2);
-    new DataView(b.buffer).setUint16(0,value,false);
-    this.add(b);
-  }
-
-  u32(value) {
-    const b = new Uint8Array(4);
-    new DataView(b.buffer).setUint32(0,value,false);
-    this.add(b);
-  }
-
-  finish() {
-    return concatBytes(...this.parts);
-  }
-}
-
-// ================================================
-// CUSTOM BINARY READER
-// ================================================
-
-class BinaryReader {
-
-  constructor(bytes) {
-    this.bytes = bytes;
-    this.view = new DataView(
-      bytes.buffer,
-      bytes.byteOffset,
-      bytes.byteLength
-    );
-    this.offset = 0;
-  }
-
-  take(length) {
-    if(!Number.isSafeInteger(length) ||
-       length < 0 ||
-       length > this.bytes.length-this.offset) {
-      throw new Error("Invalid or truncated binary data.");
-    }
-
-    const result = this.bytes.slice(
-      this.offset,this.offset+length
-    );
-
-    this.offset += length;
-    return result;
-  }
-
-  u16() {
-    const value = this.view.getUint16(this.offset,false);
-    this.offset += 2;
-    return value;
-  }
-
-  u32() {
-    const value = this.view.getUint32(this.offset,false);
-    this.offset += 4;
-    return value;
-  }
-
-  string(maxLength) {
-    const length = this.u16();
-
-    if(length > maxLength) {
-      throw new Error("Metadata field is too large.");
-    }
-
-    return decoder.decode(this.take(length));
-  }
-}
-
-// ================================================
-// SERIALIZE RECORDS
-// ================================================
-
-function serializeRecords() {
-
-  if(records.length > CONFIG.MAX_RECORDS) {
-    throw new Error("Too many records.");
-  }
-
-  const writer = new BinaryWriter();
-
-  writer.add(DATA_MAGIC);
-  writer.u32(records.length);
-
-  let total = 0;
-
-  for(const record of records) {
-
-    const id = encoder.encode(record.id);
-    const name = encoder.encode(record.name);
-    const mime = encoder.encode(record.type);
-    const date = encoder.encode(record.created);
-    const data = record.data;
-
-    if(id.length > 128 ||
-       name.length > CONFIG.MAX_NAME ||
-       mime.length > CONFIG.MAX_MIME ||
-       date.length > CONFIG.MAX_DATE) {
-      throw new Error("Record metadata exceeds the allowed limit.");
-    }
-
-    if(data.length > CONFIG.MAX_FILE) {
-      throw new Error("A record exceeds the file size limit.");
-    }
-
-    total += data.length;
-
-    if(total > CONFIG.MAX_VAULT) {
-      throw new Error("Vault exceeds the 100 MB prototype limit.");
-    }
-
-    writer.u16(id.length);
-    writer.u16(name.length);
-    writer.u16(mime.length);
-    writer.u16(date.length);
-    writer.u32(data.length);
-
-    writer.add(id);
-    writer.add(name);
-    writer.add(mime);
-    writer.add(date);
-    writer.add(data);
-  }
-
-  return writer.finish();
-}
-
-// ================================================
-// DESERIALIZE RECORDS
-// ================================================
-
-function deserializeRecords(bytes) {
-
-  const reader = new BinaryReader(bytes);
-
-  const signature = reader.take(4);
-
-  for(let i=0;i<4;i++) {
-    if(signature[i] !== DATA_MAGIC[i]) {
-      throw new Error("Invalid internal data signature.");
-    }
-  }
-
-  const count = reader.u32();
-
-  if(count > CONFIG.MAX_RECORDS) {
-    throw new Error("Record count exceeds the limit.");
-  }
-
-  const output = [];
-  let total = 0;
-
-  for(let i=0;i<count;i++) {
-
-    const idLength = reader.u16();
-    const nameLength = reader.u16();
-    const mimeLength = reader.u16();
-    const dateLength = reader.u16();
-    const dataLength = reader.u32();
-
-    if(
-      idLength > 128 ||
-      nameLength > CONFIG.MAX_NAME ||
-      mimeLength > CONFIG.MAX_MIME ||
-      dateLength > CONFIG.MAX_DATE ||
-      dataLength > CONFIG.MAX_FILE
-    ) {
-      throw new Error("Invalid record dimensions.");
-    }
-
-    const id = decoder.decode(reader.take(idLength));
-    const name = decoder.decode(reader.take(nameLength));
-    const type = decoder.decode(reader.take(mimeLength));
-    const created = decoder.decode(reader.take(dateLength));
-    const data = reader.take(dataLength);
-
-    if(
-      !id ||
-      !name ||
-      !type ||
-      !Number.isFinite(Date.parse(created)) ||
-      output.some(r=>r.id===id)
-    ) {
-      throw new Error("Invalid record metadata.");
-    }
-
-    total += data.length;
-
-    if(total > CONFIG.MAX_VAULT) {
-      throw new Error("Total data limit exceeded.");
-    }
-
-    output.push({
-      id,name,type,created,data
-    });
-  }
-
-  if(reader.offset !== bytes.length) {
-    throw new Error("Unexpected trailing data.");
-  }
-
-  return output;
-}
-
-// ================================================
-// CREATE VAULT
-// ================================================
-
-async function createVault() {
-
-  if(busy) return;
-
-  try {
-    checkCrypto();
-
-    const password = getPassword();
-
-    if(unlocked &&
-       !confirm("Creating a new vault will discard current unsaved data. Continue?")) {
-      return;
-    }
-
-    setBusy(true);
-
-    records = [];
-    masterPassword = password;
-    unlocked = true;
-    lastExport = null;
-    vaultName = "MyVault";
-
-    byId("password").value = "";
-
-    render();
-    message("New OBDS vault created successfully.","success");
-
-  } catch(error) {
-    message(error.message,"error");
-  } finally {
-    setBusy(false);
-  }
-}
-
-// ================================================
-// ADD TEXT RECORD
-// ================================================
-
-function addText() {
-
-  try {
-    checkUnlocked();
-
-    const name = byId("recordName").value.trim();
-    const content = byId("textData").value;
-
-    if(!name || !content.trim()) {
-      throw new Error("Enter a record name and text content.");
-    }
-
-    if(records.length >= CONFIG.MAX_RECORDS) {
-      throw new Error("Maximum record count reached.");
-    }
-
-    const data = encoder.encode(content);
-
-    if(data.length > CONFIG.MAX_FILE) {
-      throw new Error("Text exceeds the file size limit.");
-    }
-
-    records.push({
-      id:crypto.randomUUID(),
-      name:safeName(name),
-      type:"text/plain;charset=utf-8",
-      created:new Date().toISOString(),
-      data
-    });
-
-    byId("recordName").value="";
-    byId("textData").value="";
-
-    invalidateExport();
-    render();
-
-    message("Text stored in binary record format.","success");
-
-  } catch(error) {
-    message(error.message,"error");
-  }
-}
-
-// ================================================
-// IMPORT FILES
-// ================================================
-
-async function addFiles() {
-
-  if(busy) return;
-
-  try {
-
-    checkUnlocked();
-
-    const files = Array.from(byId("files").files);
-
-    if(!files.length) {
-      throw new Error("Select files first.");
-    }
-
-    if(records.length+files.length > CONFIG.MAX_RECORDS) {
-      throw new Error("Maximum record count exceeded.");
-    }
-
-    const totalExisting = records.reduce(
-      (sum,r)=>sum+r.data.length,0
-    );
-
-    const selectedSize = files.reduce(
-      (sum,f)=>sum+f.size,0
-    );
-
-    if(totalExisting+selectedSize > CONFIG.MAX_VAULT) {
-      throw new Error("Selected files exceed vault capacity.");
-    }
-
-    for(const file of files) {
-      if(file.size > CONFIG.MAX_FILE) {
-        throw new Error(file.name+" exceeds the 50 MB limit.");
-      }
-    }
-
-    setBusy(true);
-
-    let added = 0;
-
-    for(const file of files) {
-
-      const data = new Uint8Array(await file.arrayBuffer());
-
-      records.push({
-        id:crypto.randomUUID(),
-        name:safeName(file.name),
-        type:file.type || "application/octet-stream",
-        created:new Date().toISOString(),
-        data
-      });
-
-      added++;
-      progress(
-        Math.round(added/files.length*100),
-        "Importing "+added+" / "+files.length
-      );
-    }
-
-    byId("files").value="";
-
-    invalidateExport();
-    render();
-
-    message(added+" file(s) added successfully.","success");
-
-  } catch(error) {
-    message(error.message,"error");
-  } finally {
-    setBusy(false);
-    progress(0,"Ready");
-  }
-}
-
-// ================================================
-// EXPORT BINARY VAULT
-// ================================================
-
-async function buildVault() {
-
-  checkUnlocked();
-  checkCrypto();
-
-  const plain = serializeRecords();
-
-  const salt = randomBytes(CONFIG.SALT_SIZE);
-  const iv = randomBytes(CONFIG.IV_SIZE);
-
-  const header = new Uint8Array(CONFIG.HEADER_SIZE);
-  const view = new DataView(header.buffer);
-
-  let offset = 0;
-
-  header.set(MAGIC,offset);
-  offset+=4;
-
-  header[offset++]=CONFIG.VERSION;
-  header[offset++]=CONFIG.KDF_ID;
-
-  view.setUint32(offset,CONFIG.ITERATIONS,false);
-  offset+=4;
-
-  header.set(salt,offset);
-  offset+=CONFIG.SALT_SIZE;
-
-  header.set(iv,offset);
-  offset+=CONFIG.IV_SIZE;
-
-  // GCM appends a 16-byte authentication tag.
-  const ciphertextLength = plain.length+16;
-
-  view.setUint32(offset,ciphertextLength,false);
-
-  const key = await deriveKey(
-    masterPassword,
-    salt,
-    CONFIG.ITERATIONS
-  );
-
-  const encrypted = new Uint8Array(
-    await crypto.subtle.encrypt(
-      {
-        name:"AES-GCM",
-        iv:iv,
-        additionalData:header,
-        tagLength:128
-      },
-      key,
-      plain
-    )
-  );
-
-  if(encrypted.length !== ciphertextLength) {
-    throw new Error("Unexpected encryption output.");
-  }
-
-  return concatBytes(header,encrypted);
-}
-
-// ================================================
-// DOWNLOAD VAULT
-// ================================================
-
-async function exportVault() {
-
-  if(busy) return;
-
-  try {
-
-    checkUnlocked();
-
-    setBusy(true);
-    progress(20,"Preparing binary records...");
-
-    const output = await buildVault();
-
-    progress(75,"Encrypting vault...");
-
-    const blob = new Blob([output],{
-      type:"application/octet-stream"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href=url;
-    link.download=safeName(vaultName)+".obds";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(url),3000);
-
-    lastExport = output;
-
-    progress(100,"Export completed");
-
-    message(
-      "Encrypted OBDS vault exported. File size: "+sizeFormat(output.length),
-      "success"
-    );
-
-  } catch(error) {
-    message(error.message,"error");
-  } finally {
-    setBusy(false);
-  }
-}
-
-// ================================================
-// OPEN EXISTING VAULT
-// ================================================
-
-function openPicker() {
-
-  if(busy) return;
-
-  if(unlocked &&
-     !confirm("Opening another vault will discard unsaved current data. Continue?")) {
-    return;
-  }
-
-  byId("vaultFile").click();
-}
-
-// ================================================
-// DECRYPT EXISTING VAULT
-// ================================================
-
-async function openVaultFile(file) {
-
-  checkCrypto();
-
-  const password = getPassword();
-
-  if(file.size < CONFIG.HEADER_SIZE+16 ||
-     file.size > CONFIG.MAX_VAULT+1024*1024) {
-    throw new Error("Invalid vault file size.");
-  }
-
-  setBusy(true);
-  progress(10,"Reading vault...");
-
-  const bytes = new Uint8Array(await file.arrayBuffer());
-
-  const header = bytes.slice(0,CONFIG.HEADER_SIZE);
-  const view = new DataView(
-    header.buffer,
-    header.byteOffset,
-    header.byteLength
-  );
-
-  for(let i=0;i<4;i++) {
-    if(header[i]!==MAGIC[i]) {
-      throw new Error("Invalid OBDS signature.");
-    }
-  }
-
-  let offset=4;
-
-  const version=header[offset++];
-  const kdf=header[offset++];
-
-  if(version!==CONFIG.VERSION) {
-    throw new Error("Unsupported OBDS format version.");
-  }
-
-  if(kdf!==CONFIG.KDF_ID) {
-    throw new Error("Unsupported key derivation algorithm.");
-  }
-
-  const iterations=view.getUint32(offset,false);
-  offset+=4;
-
-  if(iterations<600000 || iterations>2000000) {
-    throw new Error("Invalid key derivation parameters.");
-  }
-
-  const salt=header.slice(offset,offset+16);
-  offset+=16;
-
-  const iv=header.slice(offset,offset+12);
-  offset+=12;
-
-  const ciphertextLength=view.getUint32(offset,false);
-
-  if(
-    ciphertextLength<16 ||
-    ciphertextLength!==bytes.length-CONFIG.HEADER_SIZE
-  ) {
-    throw new Error("Invalid ciphertext length.");
-  }
-
-  progress(35,"Deriving encryption key...");
-
-  const key=await deriveKey(
-    password,
-    salt,
-    iterations
-  );
-
-  progress(60,"Authenticating and decrypting...");
-
-  const ciphertext=bytes.slice(CONFIG.HEADER_SIZE);
-
-  const decrypted=await crypto.subtle.decrypt(
-    {
-      name:"AES-GCM",
-      iv:iv,
-      additionalData:header,
-      tagLength:128
-    },
-    key,
-    ciphertext
-  );
-
-  progress(80,"Validating binary records...");
-
-  const newRecords=deserializeRecords(
-    new Uint8Array(decrypted)
-  );
-
-  // Only replace the active vault after complete validation.
-
-  records=newRecords;
-  masterPassword=password;
-  unlocked=true;
-  lastExport=bytes;
-  vaultName=file.name.replace(/\.obds$/i,"") || "MyVault";
-
-  byId("password").value="";
-
-  render();
-
-  progress(100,"Vault unlocked");
-
-  message(
-    "Vault authenticated and opened successfully.",
-    "success"
-  );
-}
-
-byId("vaultFile").addEventListener("change",async event=>{
-
-  const file=event.target.files[0];
-
-  if(!file) return;
-
-  if(busy) return;
-
-  try {
-    await openVaultFile(file);
-  } catch(error) {
-    message(
-      "Vault could not be opened: "+error.message,
-      "error"
-    );
-  } finally {
-    setBusy(false);
-    event.target.value="";
-    progress(0,"Ready");
-  }
+/* ---------- Authentication ---------- */
+$("loginTab").onclick=()=>setAuthMode("login");
+$("registerTab").onclick=()=>setAuthMode("register");
+$("emailAction").onclick=async()=>{
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password)return message($("authMessage"),"Enter your email and password.",true);
+ try{
+  message($("authMessage"),"Connecting…");
+  if(authMode==="register")await createUserWithEmailAndPassword(auth,email,password);
+  else await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){message($("authMessage"),e.message,true)}
+};
+$("googleBtn").onclick=async()=>{
+ try{message($("authMessage"),"Opening Google sign-in…");await signInWithPopup(auth,googleProvider)}
+ catch(e){message($("authMessage"),e.message,true)}
+};
+$("resetPassword").onclick=async()=>{
+ const email=$("email").value.trim();
+ if(!email)return message($("authMessage"),"Enter your email address first.",true);
+ try{await sendPasswordResetEmail(auth,email);message($("authMessage"),"Password reset email sent.")}
+ catch(e){message($("authMessage"),e.message,true)}
+};
+$("logoutBtn").onclick=async()=>{
+ lockVault();await signOut(auth);
+};
+onAuthStateChanged(auth,async u=>{
+ user=u;
+ if(!u){lockVault();showAuth();return}
+ showApp();
+ try{await loadVaultGate()}catch(e){toast("Firebase: "+e.message)}
 });
 
-// ================================================
-// DOWNLOAD ORIGINAL RECORD
-// ================================================
-
-function downloadRecord(id) {
-
-  try {
-    checkUnlocked();
-
-    const record=records.find(r=>r.id===id);
-
-    if(!record) throw new Error("Record not found.");
-
-    const blob=new Blob([record.data],{
-      type:record.type
-    });
-
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement("a");
-
-    link.href=url;
-    link.download=safeName(record.name);
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(url),3000);
-
-  } catch(error) {
-    message(error.message,"error");
+/* ---------- Vault management ---------- */
+async function loadVaultGate(){
+ lockVault();$("vaultGate").classList.remove("hidden");$("workspace").classList.add("hidden");
+ $("vaultSideName").textContent="No vault open";
+ const snap=await getDocs(vaultCollection());
+ const cloudVaults=snap.docs.map(d=>({id:d.id,...d.data()}));
+ const localVaults=await loadLocalVaults();
+ const localIds=new Set(localVaults.map(v=>v.id));
+ $("vaultList").innerHTML="";
+ for(const v of cloudVaults){
+  const local=localIds.has(v.id);
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML=`<div class="item-info"><strong>${safeText(v.name||"Untitled vault")}</strong><small>${local?"Available on this device":"Metadata exists; local contents are not on this device"}</small></div>`;
+  if(local){
+   const b=document.createElement("button");b.textContent="Open";b.onclick=()=>openVault(v.id);el.append(b);
+  }else{
+   const b=document.createElement("button");b.textContent="Unavailable here";b.disabled=true;el.append(b);
   }
+  $("vaultList").append(el);
+ }
+ if(!cloudVaults.length)$("vaultList").innerHTML='<div class="muted">No vaults found. Create your first vault above.</div>';
 }
+$("createVaultBtn").onclick=async()=>{
+ const name=$("newVaultName").value.trim(),password=$("newVaultPassword").value;
+ if(!name||password.length<8)return toast("Enter a vault name and a password of at least 8 characters.");
+ if(!crypto.subtle||!window.isSecureContext)return toast("Encryption requires a secure HTTPS page or localhost.");
+ try{
+  const id=randomId(),salt=crypto.getRandomValues(new Uint8Array(16));
+  const key=await deriveKey(password,salt);cryptoKey=key;
+  const check=await encryptChunk(enc.encode("OBDS-VAULT-OK"));
+  const vault={id,owner:user.uid,name,salt:Array.from(salt),check,createdAt:Date.now(),format:"OBDS-50.3"};
+  await put("vaults",vault);
+  await syncVaultMeta(vault);
+  $("newVaultName").value="";$("newVaultPassword").value="";
+  await openVault(id,password);
+  toast("Encrypted vault created.");
+ }catch(e){cryptoKey=null;toast("Could not create vault: "+e.message)}
+};
+async function openVault(id,providedPassword){
+ try{
+  const vault=await idb("vaults","readonly",s=>s.get(id));
+  if(!vault)throw new Error("This vault's local data is not available in this browser.");
+  const password=providedPassword||prompt("Enter your vault password:");
+  if(password===null||password===undefined)return;
+  const key=await deriveKey(password,new Uint8Array(vault.salt));
+  const valid=await verifyPassword(vault,key);
+  if(!valid)throw new Error("Incorrect vault password.");
+  cryptoKey=key;currentVault=vault;
+  $("vaultGate").classList.add("hidden");$("workspace").classList.remove("hidden");
+  $("vaultSideName").textContent=vault.name;$("lockBtn").classList.remove("hidden");
+  $("settingsVaultName").textContent=vault.name;$("settingsEmail").textContent=user.email||"Google account";
+  await loadRecords();setPage("dashboard");await refreshStorage();
+ }catch(e){cryptoKey=null;toast(e.message)}
+}
+function lockVault(){
+ cryptoKey=null;currentVault=null;records=[];
+ if($("workspace"))$("workspace").classList.add("hidden");
+ if($("vaultGate"))$("vaultGate").classList.remove("hidden");
+ if($("lockBtn"))$("lockBtn").classList.add("hidden");
+ if($("vaultSideName"))$("vaultSideName").textContent="No vault open";
+}
+$("lockBtn").onclick=()=>{lockVault();toast("Vault locked.");};
 
-// ================================================
-// PREVIEW TEXT
-// ================================================
+/* ---------- Record storage ---------- */
+async function usedBytes(){
+ return records.filter(r=>!r.deleted).reduce((n,r)=>n+(r.size||0),0);
+}
+async function saveRecordContent(record,blob){
+ const total=await usedBytes();
+ if(total+blob.size>MAX_VAULT)throw new Error("The 20 GB vault limit would be exceeded.");
+ if(blob.size>MAX_FILE)throw new Error("The file exceeds the 20 GB per-file limit.");
+ const count=Math.max(1,Math.ceil(blob.size/CHUNK_SIZE));
+ const chunkIds=[];
+ for(let i=0;i<count;i++){
+  const part=blob.slice(i*CHUNK_SIZE,Math.min(blob.size,(i+1)*CHUNK_SIZE));
+  const encrypted=await encryptChunk(await part.arrayBuffer());
+  const chunkId=record.id+"_"+i;
+  await put("chunks",{id:chunkId,recordId:record.id,index:i,iv:encrypted.iv,cipher:encrypted.cipher});
+  chunkIds.push(chunkId);
+  if(record.type==="file")$("fileProgress").textContent=`Encrypting… ${Math.min(100,Math.round((i+1)/count*100))}%`;
+ }
+ record.chunkIds=chunkIds;
+ await put("records",record);
+ await syncRecordMeta(record);
+}
+async function addText(){
+ const title=$("textTitle").value.trim(),content=$("textContent").value;
+ if(!title||!content)return toast("Enter a title and some text.");
+ const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+ const r={id:randomId(),vaultId:currentVault.id,title,type:"text",folder:$("textFolder").value.trim()||"General",size:blob.size,createdAt:Date.now(),favourite:false,deleted:false};
+ try{
+  await saveRecordContent(r,blob);await loadRecords();
+  $("textTitle").value="";$("textContent").value="";toast("Text encrypted and saved.");setPage("records");
+ }catch(e){toast("Save failed: "+e.message)}
+}
+$("saveTextBtn").onclick=addText;
+$("saveFileBtn").onclick=async()=>{
+ const f=$("fileInput").files[0];if(!f)return toast("Choose a file first.");
+ const r={id:randomId(),vaultId:currentVault.id,title:f.name,type:"file",mime:f.type||"application/octet-stream",folder:$("fileFolder").value.trim()||"General",size:f.size,createdAt:Date.now(),favourite:false,deleted:false};
+ try{
+  $("fileProgress").textContent="Preparing encryption…";
+  await saveRecordContent(r,f);await loadRecords();
+  $("fileInput").value="";$("fileProgress").textContent="Complete.";
+  toast("File encrypted and saved.");setPage("records");
+ }catch(e){$("fileProgress").textContent="";toast("File save failed: "+e.message)}
+};
 
-function previewRecord(id) {
-
-  const record=records.find(r=>r.id===id);
-
-  if(!record) return;
-
-  if(!record.type.startsWith("text/")) {
-    message("This record is not a text file. Download it to view.","info");
-    return;
+/* ---------- Read / export record ---------- */
+async function getRecordBlob(r){
+ const parts=[];
+ for(const chunkId of r.chunkIds||[]){
+  const c=await idb("chunks","readonly",s=>s.get(chunkId));
+  if(!c)throw new Error("A local data chunk is missing.");
+  const plain=await decryptChunk(c);parts.push(plain);
+ }
+ return new Blob(parts,{type:r.mime||"application/octet-stream"});
+}
+function openModal(){ $("modal").classList.remove("hidden"); }
+$("closeModal").onclick=()=> $("modal").classList.add("hidden");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.add("hidden")};
+async function previewRecord(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ $("modalTitle").textContent=r.title;
+ $("modalBody").textContent="Decrypting locally…";openModal();
+ try{
+  const blob=await getRecordBlob(r);
+  if(r.type==="text"){
+   const text=await blob.text();
+   $("modalBody").innerHTML=`<div class="muted">${safeText(r.folder||"General")} · ${bytes(r.size)}</div><textarea readonly style="margin-top:12px;min-height:280px">${safeText(text)}</textarea>`;
+  }else{
+   $("modalBody").innerHTML=`<p>${safeText(r.title)}</p><p class="muted">${bytes(r.size)} · ${safeText(r.mime||"File")}</p>`;
+   const b=document.createElement("button");b.className="primary";b.textContent="Decrypt and download file";
+   b.onclick=()=>{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=r.title;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+   $("modalBody").append(b);
   }
+ }catch(e){$("modalBody").textContent="Unable to decrypt: "+e.message}
+}
 
-  try {
-    const text=decoder.decode(record.data);
+/* ---------- Record actions ---------- */
+async function updateRecord(r){
+ await put("records",r);await syncRecordMeta(r);await loadRecords();render();
+}
+async function trashRecord(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ r.deleted=true;await updateRecord(r);toast("Moved to recycle bin.");
+}
+async function restoreRecord(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ r.deleted=false;await updateRecord(r);toast("Record restored.");
+}
+async function toggleFav(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ r.favourite=!r.favourite;await updateRecord(r);
+}
+async function permanentlyDelete(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ if(!confirm("Permanently delete this record and its encrypted local chunks?"))return;
+ for(const chunkId of r.chunkIds||[])await remove("chunks",chunkId);
+ await remove("records",id);await removeRecordMeta(id);
+ await loadRecords();render();toast("Record permanently deleted.");
+}
+function makeRecordItem(r,trash=false){
+ const el=document.createElement("div");el.className="item";
+ const info=document.createElement("div");info.className="item-info";
+ info.innerHTML=`<strong>${safeText(r.title)}</strong><small>${safeText(r.folder||"General")} · ${r.type==="text"?"Text":"File"} · ${bytes(r.size)} · ${new Date(r.createdAt).toLocaleDateString()}</small>`;
+ const actions=document.createElement("div");actions.className="actions";
+ const add=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=fn;actions.append(b)};
+ if(!trash){
+  add("Open",()=>previewRecord(r.id));add(r.favourite?"★":"☆",()=>toggleFav(r.id));add("Delete",()=>trashRecord(r.id));
+ }else{add("Restore",()=>restoreRecord(r.id));add("Delete forever",()=>permanentlyDelete(r.id))}
+ el.append(info,actions);return el;
+}
 
-    byId("recordName").value=record.name;
-    byId("textData").value=text;
+/* ---------- Rendering ---------- */
+function renderRecords(){
+ const q=$("searchBox").value.toLowerCase(),filter=$("recordFilter").value;
+ let list=records.filter(r=>!r.deleted);
+ if(filter==="text")list=list.filter(r=>r.type==="text");
+ if(filter==="file")list=list.filter(r=>r.type==="file");
+ if(filter==="fav")list=list.filter(r=>r.favourite);
+ list=list.filter(r=>(r.title+" "+(r.folder||"")).toLowerCase().includes(q));
+ $("recordList").innerHTML="";
+ if(!list.length){$("recordList").innerHTML='<div class="muted">No matching records.</div>';return}
+ list.sort((a,b)=>b.createdAt-a.createdAt).forEach(r=>$("recordList").append(makeRecordItem(r)));
+}
+function renderTrash(){
+ const list=records.filter(r=>r.deleted);$("trashList").innerHTML="";
+ if(!list.length){$("trashList").innerHTML='<div class="muted">Recycle bin is empty.</div>';return}
+ list.forEach(r=>$("trashList").append(makeRecordItem(r,true)));
+}
+function renderFolders(){
+ const active=records.filter(r=>!r.deleted),names=[...new Set(active.map(r=>r.folder||"General"))].sort();
+ $("folderList").innerHTML="";
+ if(!names.length){$("folderList").innerHTML='<div class="muted">No folders yet. Add a record and enter a folder name.</div>';return}
+ names.forEach(name=>{
+  const count=active.filter(r=>(r.folder||"General")===name).length;
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML=`<div class="item-info"><strong>${safeText(name)}</strong><small>${count} record(s)</small></div>`;
+  const b=document.createElement("button");b.textContent="View records";b.onclick=()=>{$("searchBox").value=name;$("recordFilter").value="all";setPage("records")};el.append(b);$("folderList").append(el);
+ });
+}
+async function renderDashboard(){
+ const active=records.filter(r=>!r.deleted);
+ $("statRecords").textContent=active.length;
+ $("statText").textContent=active.filter(r=>r.type==="text").length;
+ $("statFiles").textContent=active.filter(r=>r.type==="file").length;
+ $("statSize").textContent=bytes(active.reduce((n,r)=>n+(r.size||0),0));
+ await refreshStorage();
+}
+function render(){
+ if(!currentVault)return;
+ if(currentPage==="dashboard")renderDashboard();
+ if(currentPage==="records")renderRecords();
+ if(currentPage==="trash")renderTrash();
+ if(currentPage==="folders")renderFolders();
+}
+async function refreshStorage(){
+ if(!navigator.storage?.estimate){$("storageStatus").textContent="Storage estimate is not supported by this browser.";return}
+ const e=await navigator.storage.estimate(),usage=e.usage||0,quota=e.quota||0;
+ $("storageStatus").textContent=`Browser storage used: ${bytes(usage)} · Estimated browser quota: ${bytes(quota)}`;
+ $("storageBar").style.width=(quota?Math.min(100,usage/quota*100):0)+"%";
+}
 
-    byId("textData").scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
+/* ---------- Navigation and backup ---------- */
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+$("searchBox").oninput=renderRecords;$("recordFilter").onchange=renderRecords;
+$("refreshStorageBtn").onclick=refreshStorage;
 
-    message("Text record loaded into the editor.","success");
-
-  } catch(error) {
-    message("This text file cannot be decoded as UTF-8.","error");
+$("exportBtn").onclick=async()=>{
+ try{
+  const active=records.filter(r=>!r.deleted),exportRecords=[];
+  for(const r of active){
+   const chunks=[];
+   for(const id of r.chunkIds||[]){
+    const c=await idb("chunks","readonly",s=>s.get(id));
+    chunks.push({id:c.id,recordId:c.recordId,index:c.index,iv:c.iv,cipher:Array.from(new Uint8Array(c.cipher))});
+   }
+   exportRecords.push({...r,chunks});
   }
-}
-
-// ================================================
-// DELETE RECORD
-// ================================================
-
-function deleteRecord(id) {
-
-  if(!confirm("Delete this record from the current vault?")) return;
-
-  records=records.filter(r=>r.id!==id);
-
-  invalidateExport();
-  render();
-
-  message("Record deleted. Export the vault to save this change.","success");
-}
-
-// ================================================
-// BINARY INSPECTOR
-// ================================================
-
-async function showBinary() {
-
-  try {
-
-    checkUnlocked();
-
-    const bytes=await buildVault();
-    lastExport=bytes;
-
-    let output="OBDS ENCRYPTED BINARY\n\n";
-
-    const limit=Math.min(bytes.length,512);
-
-    for(let i=0;i<limit;i++) {
-
-      output+=bytes[i].toString(2).padStart(8,"0")+" ";
-
-      if((i+1)%4===0) output+="\n";
-    }
-
-    output+="\nTotal bytes: "+bytes.length;
-
-    if(bytes.length>limit) {
-      output+="\nShowing first 512 bytes.";
-    }
-
-    byId("binary").textContent=output;
-
-    message("Encrypted binary representation generated.","success");
-
-  } catch(error) {
-    message(error.message,"error");
+  const packageData={format:"OBDS-50.3-BACKUP",vault:{id:currentVault.id,name:currentVault.name,salt:currentVault.salt,check:{iv:currentVault.check.iv,cipher:Array.from(new Uint8Array(currentVault.check.cipher))}},records:exportRecords,createdAt:Date.now()};
+  const blob=new Blob([JSON.stringify(packageData)],{type:"application/octet-stream"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="OBDS_"+currentVault.name.replace(/[^a-z0-9_-]/gi,"_")+".obds";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  toast("Encrypted backup exported.");
+ }catch(e){toast("Export failed: "+e.message)}
+};
+$("importBtn").onclick=()=>$("backupFile").click();
+$("backupFile").onchange=async()=>{
+ const f=$("backupFile").files[0];if(!f)return;
+ if(f.size>MAX_VAULT+50*1024*1024)return toast("Backup is too large.");
+ try{
+  const pkg=JSON.parse(await f.text());
+  if(pkg.format!=="OBDS-50.3-BACKUP")throw new Error("Unsupported backup format.");
+  const password=prompt("Enter the original vault password for this backup:");
+  if(password===null)return;
+  const vault={id:randomId(),owner:user.uid,name:pkg.vault.name+" (Imported)",salt:pkg.vault.salt,check:{iv:pkg.vault.check.iv,cipher:new Uint8Array(pkg.vault.check.cipher).buffer},createdAt:Date.now(),format:"OBDS-50.3"};
+  const key=await deriveKey(password,new Uint8Array(vault.salt));
+  if(!await verifyPassword(vault,key))throw new Error("Incorrect backup password.");
+  cryptoKey=key;
+  await put("vaults",vault);
+  for(const item of pkg.records){
+   const chunks=[];
+   for(const c of item.chunks){
+    const chunk={id:vault.id+"_"+item.id+"_"+c.index,recordId:item.id,index:c.index,iv:c.iv,cipher:new Uint8Array(c.cipher).buffer};
+    await put("chunks",chunk);chunks.push(chunk.id);
+   }
+   const r={...item,id:vault.id+"_"+item.id,vaultId:vault.id,chunkIds:chunks};
+   delete r.chunks;await put("records",r);
+   await setDoc(doc(db,"users",user.uid,"vaults",vault.id,"records",r.id),{title:r.title,type:r.type,folder:r.folder,size:r.size,favourite:r.favourite,deleted:false,createdAt:r.createdAt});
   }
-}
+  await syncVaultMeta(vault);await loadVaultGate();toast("Backup imported as a new local vault.");
+ }catch(e){toast("Import failed: "+e.message)}
+ $("backupFile").value="";
+};
 
-async function copyBinary() {
-
-  try {
-    const text=byId("binary").textContent;
-
-    await navigator.clipboard.writeText(text);
-
-    message("Binary data copied.","success");
-
-  } catch(error) {
-    message("Clipboard permission unavailable.","error");
+/* ---------- Startup ---------- */
+(async()=>{
+ try{
+  if(firebaseConfig.appId==="obds-b0e84"){
+   message($("authMessage"),"Before signing in, paste your complete Firebase appId into the code.",true);
   }
-}
-
-// ================================================
-// LOCK VAULT
-// ================================================
-
-function lockVault() {
-
-  if(!unlocked) return;
-
-  if(!confirm("Lock the vault and discard unsaved changes?")) return;
-
-  records=[];
-  masterPassword=null;
-  unlocked=false;
-  lastExport=null;
-
-  byId("password").value="";
-  byId("binary").textContent="VAULT LOCKED";
-
-  render();
-
-  message("Vault locked. Export changes before locking next time.","success");
-}
-
-// ================================================
-// RENDER USER INTERFACE
-// ================================================
-
-function invalidateExport() {
-  lastExport=null;
-}
-
-function renderRecords() {
-
-  const list=byId("records");
-
-  if(!unlocked) {
-    list.innerHTML='<div class="empty">Vault is locked.</div>';
-    return;
-  }
-
-  const query=byId("search").value.toLowerCase();
-
-  const filtered=records.filter(r=>
-    r.name.toLowerCase().includes(query) ||
-    r.type.toLowerCase().includes(query)
-  );
-
-  if(!filtered.length) {
-    list.innerHTML='<div class="empty">No matching records.</div>';
-    return;
-  }
-
-  list.innerHTML="";
-
-  filtered.forEach(record=>{
-
-    const box=document.createElement("div");
-    box.className="record";
-
-    const info=document.createElement("div");
-    info.className="record-info";
-
-    const name=document.createElement("div");
-    name.className="record-name";
-    name.textContent=record.name;
-
-    const meta=document.createElement("div");
-    meta.className="record-meta";
-    meta.textContent=record.type+" · "+sizeFormat(record.data.length);
-
-    info.append(name,meta);
-
-    const actions=document.createElement("div");
-    actions.className="actions";
-
-    const preview=document.createElement("button");
-    preview.className="secondary";
-    preview.textContent="View";
-    preview.onclick=()=>previewRecord(record.id);
-
-    const download=document.createElement("button");
-    download.className="secondary";
-    download.textContent="↓";
-    download.title="Download original";
-    download.onclick=()=>downloadRecord(record.id);
-
-    const remove=document.createElement("button");
-    remove.className="danger";
-    remove.textContent="×";
-    remove.title="Delete";
-    remove.onclick=()=>deleteRecord(record.id);
-
-    actions.append(preview,download,remove);
-    box.append(info,actions);
-    list.append(box);
-
-  });
-}
-
-function render() {
-
-  const total=records.reduce(
-    (sum,r)=>sum+r.data.length,0
-  );
-
-  byId("count").textContent=unlocked?records.length:0;
-  byId("size").textContent=unlocked?sizeFormat(total):"0 B";
-
-  byId("status").textContent=unlocked?"UNLOCKED":"LOCKED";
-  byId("status").style.color=unlocked?"var(--green)":"var(--red)";
-
-  byId("connection").textContent=
-    unlocked?"● VAULT ACTIVE":"● VAULT LOCKED";
-
-  byId("connection").style.color=
-    unlocked?"var(--green)":"#ff9baa";
-
-  byId("vaultLabel").textContent=
-    unlocked?"Active: "+vaultName:"No vault loaded";
-
-  renderRecords();
-}
-
-// ================================================
-// INITIALIZE
-// ================================================
-
-try {
-
-  checkCrypto();
-
-  byId("cryptoStatus").textContent="AVAILABLE";
-
-  byId("connection").textContent="● SYSTEM READY";
-
-} catch(error) {
-
-  byId("cryptoStatus").textContent="UNAVAILABLE";
-  byId("connection").textContent="● SECURITY ERROR";
-
-}
-
-render();
-
+  dbLocal=await openLocalDB();
+  if(!crypto.subtle)$("authMessage").textContent="This browser context does not support Web Crypto. Open the app on HTTPS.";
+ }catch(e){message($("authMessage"),"Local database error: "+e.message,true)}
+})();
 </script>
-
 </body>
 </html>
