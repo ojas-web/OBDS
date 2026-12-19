@@ -226,7 +226,7 @@ const firebaseConfig = {
  authDomain: "obds-b0e84.firebaseapp.com",
  projectId: "obds-b0e84",
  messagingSenderId: "58750656337",
- appId: "obds-b0e84"
+ appId: "1:58750656337:web:7471d365df8b67e8d9bd70"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -666,7 +666,7 @@ $("backupFile").onchange=async()=>{
 /* ---------- Startup ---------- */
 (async()=>{
  try{
-  if(firebaseConfig.appId==="obds-b0e84"){
+  if(firebaseConfig.appId==="1:58750656337:web:7471d365df8b67e8d9bd70"){
    message($("authMessage"),"Before signing in, paste your complete Firebase appId into the code.",true);
   }
   dbLocal=await openLocalDB();
