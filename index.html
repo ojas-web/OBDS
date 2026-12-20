@@ -665,13 +665,29 @@ $("backupFile").onchange=async()=>{
 
 /* ---------- Startup ---------- */
 (async()=>{
- try{
-  if(firebaseConfig.appId==="1:58750656337:web:7471d365df8b67e8d9bd70"){
-   message($("authMessage"),"Before signing in, paste your complete Firebase appId into the code.",true);
+  try{
+    if(!firebaseConfig.appId ||
+       firebaseConfig.appId==="PASTE_COMPLETE_APP_ID_HERE"){
+      message(
+        $("authMessage"),
+        "Before signing in, paste your complete Firebase App ID into the code.",
+        true
+      );
+      return;
+    }
+
+    dbLocal=await openLocalDB();
+
+    if(!crypto.subtle || !window.isSecureContext){
+      message(
+        $("authMessage"),
+        "Open OBDS using a secure HTTPS connection to enable encryption.",
+        true
+      );
+    }
+  }catch(e){
+    message($("authMessage"),"Local database error: "+e.message,true);
   }
-  dbLocal=await openLocalDB();
-  if(!crypto.subtle)$("authMessage").textContent="This browser context does not support Web Crypto. Open the app on HTTPS.";
- }catch(e){message($("authMessage"),"Local database error: "+e.message,true)}
 })();
 </script>
 </body>
